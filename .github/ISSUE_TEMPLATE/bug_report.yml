@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug in surge-service, KEDA/HPA manifests, CDK stacks, JMeter harness, or quality gate
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and unexpected behavior.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - FastAPI surge-service (app/)
+        - Quality gate / benchmark scripts (scripts/)
+        - Kubernetes / KEDA / HPA manifests (k8s/)
+        - JMeter load-test harness (jmeter/)
+        - AWS CDK Python (cdk-python/)
+        - AWS CDK TypeScript (cdk-typescript/)
+        - CI / GitHub Actions (.github/)
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact commands, cluster/Docker setup, or inputs to reproduce.
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Output
+      render: shell

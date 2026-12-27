@@ -1,0 +1,29 @@
+name: Feature Request
+description: Propose a new scaling strategy, load-test scenario, IaC improvement, or release-gate capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What surge, autoscaling, or shift-left testing gap does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the design, CLI flags, manifests, or metrics you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How will we verify the feature works end-to-end?
+      placeholder: |
+        - [ ] Unit tests added
+        - [ ] Documentation updated

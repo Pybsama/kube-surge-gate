@@ -9,11 +9,16 @@ export class NetworkNestedStack extends cdk.NestedStack {
   constructor(scope: Construct, id: string, props?: cdk.NestedStackProps) {
     super(scope, id, props);
 
-    // Pin AZs explicitly from the stack region: without this, CDK
-    // performs an AWS API lookup for availability zones at synth time,
-    // which requires configured credentials. Pinned AZs keep
+    // Pin AZs explicitly from the parent stack's concrete region: without
+    // this, NestedStack.region resolves to a CloudFormation token and CDK
+    // triggers an AWS API lookup for availability zones at synth time, which
+    // requires configured credentials. Resolving the concrete region keeps
     // `cdk synth` fully offline and deterministic.
-    const region = cdk.Stack.of(this).region;
+    const parentRegion = this.nestedStackParent?.region;
+    const region =
+      parentRegion && !cdk.Token.isUnresolved(parentRegion)
+        ? parentRegion
+        : (process.env.CDK_DEFAULT_REGION ?? "us-east-1");
     this.vpc = new ec2.Vpc(this, "SurgeVpc", {
       ipAddresses: ec2.IpAddresses.cidr("10.42.0.0/16"),
       availabilityZones: [`${region}a`, `${region}b`],

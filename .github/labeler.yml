@@ -1,0 +1,42 @@
+python:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "app/**"
+          - "scripts/**"
+          - "tests/**"
+          - "requirements*.txt"
+
+kubernetes:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "k8s/**"
+
+iac:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "cdk-python/**"
+          - "cdk-typescript/**"
+
+load-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "jmeter/**"
+
+observability:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "k8s/observability/**"
+          - "k8s/prometheus-adapter-config.yaml"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+          - ".gitlab-ci.yml"
+          - "docker-compose.yml"
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "**/*.md"

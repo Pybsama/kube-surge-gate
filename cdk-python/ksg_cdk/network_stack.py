@@ -14,11 +14,16 @@ class NetworkNestedStack(cdk.NestedStack):
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-        # Pin AZs explicitly from the stack region: without this, CDK
-        # performs an AWS API lookup for availability zones at synth time,
-        # which requires configured credentials. Pinned AZs keep
-        # `cdk synth` fully offline and deterministic.
-        region = cdk.Stack.of(self).region
+        # Pin AZs explicitly from the parent stack's concrete region so synth
+        # remains fully offline and deterministic without AWS credentials.
+        import os
+
+        parent_region = self.nested_stack_parent.region if self.nested_stack_parent else None
+        region = (
+            parent_region
+            if parent_region and not cdk.Token.is_unresolved(parent_region)
+            else os.environ.get("CDK_DEFAULT_REGION", "us-east-1")
+        )
         self.vpc = ec2.Vpc(
             self,
             "SurgeVpc",

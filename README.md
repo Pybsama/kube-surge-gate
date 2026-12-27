@@ -1,5 +1,11 @@
 # kube-surge-gate
 
+[![CI](https://github.com/RohitKarra/kube-surge-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/RohitKarra/kube-surge-gate/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/RohitKarra/kube-surge-gate/actions/workflows/codeql.yml/badge.svg)](https://github.com/RohitKarra/kube-surge-gate/actions/workflows/codeql.yml)
+[![Security Scan](https://github.com/RohitKarra/kube-surge-gate/actions/workflows/security-scan.yml/badge.svg)](https://github.com/RohitKarra/kube-surge-gate/actions/workflows/security-scan.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 **Stop the surge before it becomes a 504.**
 
 A shift-left concurrency and predictive-HPA benchmark suite. It provisions a
@@ -8,6 +14,20 @@ steep 0 → 100,000-user ramp, and proves — with a blocking release gate —
 that scaling on **queue depth and request rate (KEDA)** prevents the
 cascading HTTP 504 timeouts and database lockups that reactive CPU-based
 autoscaling lets through.
+
+## Table of Contents
+
+- [The Problem](#the-problem)
+- [The Solution](#the-solution)
+- [Repository Layout](#repository-layout)
+- [Benchmarks](#benchmarks)
+- [Quickstart (Local, No Cluster Needed)](#quickstart-local-no-cluster-needed)
+- [Run the Real Thing (Docker / kind)](#run-the-real-thing-docker--kind--mac-steps)
+- [Replacing Simulated Data with Measured Runs](#replacing-simulated-data-with-measured-runs)
+- [Design Decisions](#design-decisions)
+- [Roadmap](#roadmap)
+- [Contributing & Community](#contributing--community)
+- [License](#license)
 
 ## The problem
 
@@ -175,6 +195,22 @@ labelled SIMULATED.
   to in-memory cache/queue, so `pytest` and local runs need no infra.
 - **Gate is stdlib-only.** `scripts/quality-gate.py` uses no third-party
   packages so it runs in any CI runner.
+
+## Roadmap
+
+- [ ] Add automated `.jtl` → `runs.json` converter CLI for measured JMeter benchmark runs
+- [ ] Add k6 load-testing harness parity alongside JMeter
+- [ ] Add Karpenter node-provisioning latency modeling to the predictive scaling simulator
+- [ ] Publish Helm chart + OCI artifacts for `surge-service` and observability dashboards
+
+## Contributing & Community
+
+Contributions are welcome! Please read:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, testing, and PR guidelines
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations
+- [SECURITY.md](SECURITY.md) for responsible vulnerability reporting
+- [Good First Issues](https://github.com/RohitKarra/kube-surge-gate/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) to get started
 
 ## License
 
