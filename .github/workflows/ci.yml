@@ -81,6 +81,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       JSII_RUNTIME_PACKAGE_CACHE: disabled
+      CDK_DEFAULT_ACCOUNT: "123456789012"
+      CDK_DEFAULT_REGION: "us-east-1"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
